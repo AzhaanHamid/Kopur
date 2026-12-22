@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kopur AI — Create Without Limits | Kopur.ai</title>
+  <meta name="description" content="Kopur AI (Kopur.ai) is a completely free, high-contrast visual AI, video generator, live web scanner, and beat producer built for maximum creative freedom." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kopur" />
+
+  <meta property="og:title" content="Kopur AI — Visual Intelligence, Video, Web &amp; Beats" />
+  <meta property="og:description" content="Free visual AI, live internet access, MP4 beat production, and ONLINE group chats." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:ital,wght@0,600;1,700;1,800&display=swap" rel="stylesheet" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="splash-overlay" class="splash-overlay hidden" aria-hidden="true">
+    <canvas id="splash-canvas"></canvas>
+    <div id="splash-wordmark" class="wordmark splash-wordmark">Kopur</div>
+    <button id="skip-splash-btn" class="skip-splash-btn" type="button">Skip</button>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="wordmark nav-logo" data-sound="true" aria-label="Kopur Home">Kopur</a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features" data-sound="true">Features</a>
+        <a href="#producer" data-sound="true">Producer Mode</a>
+        <a href="#app-download" data-sound="true">App</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="sound-toggle-btn" class="icon-btn" type="button" data-sound="true" aria-label="Toggle UI Sound" title="Toggle UI Sound">
+          <span id="sound-icon">🔊</span>
+          <span class="sound-label" id="sound-label">Sound On</span>
+        </button>
+
+        <button id="open-auth-btn" class="btn btn-outline btn-sm" type="button" data-sound="true">Sign Up / Log In</button>
+        <div id="user-badge" class="user-badge hidden">
+          <span id="user-badge-name">@user</span>
+          <button id="launch-workspace-nav" class="btn btn-primary btn-xs" type="button" data-sound="true">Open AI</button>
+        </div>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" data-sound="true" aria-label="Open Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav hidden">
+      <a href="#features" data-sound="true">Features</a>
+      <a href="#producer" data-sound="true">Producer Mode</a>
+      <a href="#app-download" data-sound="true">App &amp; ONLINE Mode</a>
+      <button id="mobile-auth-btn" class="btn btn-primary" type="button" data-sound="true">Sign Up / Log In</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">KOPUR.AI — ZERO FRICTION INTELLIGENCE</p>
+        <h1 class="hero-title">Create, spot, scan, and produce—without limits.</h1>
+        <p class="hero-subtitle">
+          A completely free, ultra-fast AI built for anyone worldwide. Analyze or edit any image, generate custom videos, scan the live internet, and export original MP4 beats.
+        </p>
+        <div class="hero-cta">
+          <button id="hero-start-btn" class="btn btn-primary btn-lg" type="button" data-sound="true">Get Started Free</button>
+          <button id="hero-download-btn" class="btn btn-outline btn-lg" type="button" data-sound="true">Download App</button>
+        </div>
+        <p class="hero-note">Free account required · Instant install on iOS, Android, Mac &amp; Windows</p>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">VISUAL INTELLIGENCE</p>
+          <h2 class="section-title">Built to see everything and build anything.</h2>
+          <p class="section-desc">One simple command box. Type a prompt or drop in a photo and get instant, sharp output with minimal pushback.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <span class="card-tag">01 / SPOT</span>
+            <h3>Understand Any Image</h3>
+            <p>Upload any photo to identify objects, read details, break down scenes, or pull insights instantly.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">02 / EDIT</span>
+            <h3>Precision Photo Editing</h3>
+            <p>Transform lighting, swap elements, retouch colors, or adjust framing using plain English or manual controls.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">03 / GENERATE</span>
+            <h3>High-Impact Imagery</h3>
+            <p>Turn raw ideas into crisp visuals with maximum creative freedom and clean typography.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">04 / MOTION</span>
+            <h3>Custom Video Creation</h3>
+            <p>Generate dynamic custom video clips directly from simple text commands in seconds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="producer" class="section section-bordered">
+      <div class="container split-layout">
+        <div class="split-text">
+          <p class="eyebrow">PRODUCER MODE</p>
+          <h2 class="section-title">Describe the vibe. Export the MP4 beat.</h2>
+          <p class="section-desc">
+            Pick your mood, genre, or any instrument—808 bass, grand piano, guitars, synths, or live drums. Kopur composes original music beats and exports clean, high-quality MP4 files ready to share anywhere.
+          </p>
+          <ul class="clean-list">
+            <li>Any instrument, tempo, or genre prompt</li>
+            <li>Instant live playback inside your workspace</li>
+            <li>Direct high-quality MP4 export with visual waveform</li>
+          </ul>
+          <button class="btn btn-primary open-mode-btn" data-mode="producer" type="button" data-sound="true">Try Producer Mode</button>
+        </div>
+
+        <div class="producer-preview-box">
+          <div class="preview-header">
+            <span class="dot-live"></span>
+            <span>PRODUCER ENGINE · 128 BPM</span>
+          </div>
+          <p class="preview-prompt">"Midnight purple synthwave with crisp trap hi-hats and deep sub-bass"</p>
+          <div class="bars-visual" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="preview-footer">
+            <span>Instruments: Synth · 808 · Drums</span>
+            <span class="badge-purple">MP4 READY</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section section-bordered">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">LIVE WEB &amp; STRICT ISOLATION</p>
+          <h2 class="section-title">Connected to the world. Locked down for you.</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">LIVE INTERNET</span>
+            <h3>Real-Time Web Scanning</h3>
+            <p>Kopur browses and scans live webpages on demand so answers stay current, never stuck in the past.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">ZERO CROSS-ACCESS</span>
+            <h3>Strict Account Isolation</h3>
+            <p>Free accounts are protected with strict isolation—no other user can ever access your prompts, files, or account data.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">EXPLICIT CONSENT</span>
+            <h3>Permission-First Camera</h3>
+            <p>Camera and gallery access remain completely off until you explicitly grant permission inside the app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="app-download" class="section section-bordered">
+      <div class="container split-layout">
+        <div class="phone-preview-shell">
+          <div class="phone-screen">
+            <canvas id="preview-splash-canvas"></canvas>
+            <div id="preview-wordmark" class="wordmark preview-wordmark">Kopur</div>
+            <button id="replay-preview-btn" class="btn btn-xs btn-outline replay-btn" type="button" data-sound="true">Replay Splash</button>
+          </div>
+        </div>
+
+        <div class="split-text">
+          <p class="eyebrow">DOWNLOAD THE APP · APP-EXCLUSIVE FEATURE</p>
+          <h2 class="section-title">Unlock <span class="text-purple">ONLINE Mode</span> inside the Kopur App.</h2>
+          <p class="section-desc">
+            Install Kopur directly onto iOS, Android, Mac, or Windows for lag-free speed, the fluid purple-molecule launch experience, and exclusive access to <strong>ONLINE Mode</strong>.
+          </p>
+
+          <div class="online-callout">
+            <h4>What is ONLINE Mode?</h4>
+            <p>Connect globally in shared group chats alongside Kopur AI—collaborate on prompts, share beats, and brainstorm live. <strong>Opt-In Invites Only:</strong> nobody can ever force-add you to a chat without your explicit acceptance.</p>
+          </div>
+
+          <div class="hero-cta">
+            <button id="section-download-btn" class="btn btn-primary btn-lg" type="button" data-sound="true">Download Kopur App</button>
+            <button id="fullscreen-splash-btn" class="btn btn-outline btn-lg" type="button" data-sound="true">Preview Fullscreen Launch</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="wordmark footer-wordmark">Kopur</span>
+        <p class="muted">Kopur.ai — Built for maximum creative freedom worldwide.</p>
+      </div>
+      <div class="footer-links">
+        <button id="footer-download-btn" class="link-btn" type="button" data-sound="true">Download App</button>
+        <button class="link-btn legal-trigger" data-legal="privacy" type="button" data-sound="true">Privacy Policy</button>
+        <button class="link-btn legal-trigger" data-legal="terms" type="button" data-sound="true">Terms of Service</button>
+      </div>
+    </div>
+  </footer>
+
+  <section id="app-workspace" class="workspace hidden" aria-label="Kopur AI Workspace">
+    <header class="ws-header">
+      <div class="ws-left">
+        <button id="exit-workspace-btn" class="btn btn-xs btn-outline" type="button" data-sound="true">← Kopur.ai</button>
+        <span class="wordmark ws-logo">Kopur</span>
+      </div>
+
+      <div class="ws-tabs" role="tablist">
+        <button class="ws-tab active" data-tab="visual" type="button" data-sound="true">Visual AI</button>
+        <button class="ws-tab" data-tab="video" type="button" data-sound="true">Video</button>
+        <button class="ws-tab" data-tab="web" type="button" data-sound="true">Web Scan</button>
+        <button class="ws-tab" data-tab="producer" type="button" data-sound="true">Producer</button>
+        <button class="ws-tab" data-tab="online" type="button" data-sound="true">ONLINE <span class="badge-dot"></span></button>
+      </div>
+
+      <div class="ws-right">
+        <button id="ws-sound-btn" class="icon-btn" type="button" data-sound="true" title="Toggle Sound">🔊</button>
+        <span id="ws-account-pill" class="ws-account-pill">@guest</span>
+        <button id="ws-logout-btn" class="btn btn-xs btn-outline" type="button" data-sound="true">Log Out</button>
+      </div>
+    </header>
+
+    <div class="ws-body container">
+      <div id="panel-visual" class="ws-panel active">
+        <div class="ws-panel-top">
+          <h2>Visual AI &amp; Instant Editor</h2>
+          <p class="muted">Upload a photo with explicit permission to spot objects or edit live, or enter any generation prompt.</p>
+        </div>
+
+        <div class="ws-command-bar">
+          <input id="visual-prompt" type="text" placeholder="Describe an image to create, edit, or ask what's inside your upload..." />
+          <button id="perm-gallery-btn" class="btn btn-outline" type="button" data-sound="true">Gallery</button>
+          <button id="perm-camera-btn" class="btn btn-outline" type="button" data-sound="true">Camera</button>
+          <button id="visual-run-btn" class="btn btn-primary" type="button" data-sound="true">Run</button>
+        </div>
+        <input id="hidden-file-input" type="file" accept="image/*" class="hidden" />
+
+        <div id="camera-box" class="camera-box hidden">
+          <video id="camera-stream" autoplay playsinline></video>
+          <div class="camera-controls">
+            <button id="capture-photo-btn" class="btn btn-primary" type="button" data-sound="true">Capture Photo</button>
+            <button id="close-camera-btn" class="btn btn-outline" type="button" data-sound="true">Close Camera</button>
+          </div>
+        </div>
+
+        <div class="ws-split">
+          <div class="editor-stage">
+            <canvas id="editor-canvas"></canvas>
+            <div id="editor-placeholder" class="editor-placeholder">
+              <p>Upload or capture a photo—or hit <strong>Run</strong> to preview visual generation.</p>
+            </div>
+          </div>
+
+          <div class="editor-controls">
+            <h4>Manual Photo Controls (Zero-Lag)</h4>
+            <label>Brightness <input id="ctrl-bright" type="range" min="50" max="150" value="100" /></label>
+            <label>Contrast <input id="ctrl-contrast" type="range" min="50" max="150" value="100" /></label>
+            <label>Purple Glow <input id="ctrl-tint" type="range" min="0" max="70" value="0" /></label>
+            <label>Monochrome <input id="ctrl-gray" type="range" min="0" max="100" value="0" /></label>
+            <div class="editor-btn-row">
+              <button id="ctrl-reset" class="btn btn-outline btn-sm" type="button" data-sound="true">Reset</button>
+              <button id="ctrl-download" class="btn btn-primary btn-sm" type="button" data-sound="true">Download PNG</button>
+            </div>
+            <div id="visual-ai-output" class="ai-response-box">
+              <span class="badge-purple">KOPUR VISION</span>
+              <p>Ready for visual commands. Phase 1 runs instant browser edits &amp; demo AI output; connect your Python backend for live FLUX/Gemma inference.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-video" class="ws-panel hidden">
+        <div class="ws-panel-top">
+          <h2>Video Generation</h2>
+          <p class="muted">Generate custom motion clips directly from text prompts.</p>
+        </div>
+        <div class="ws-command-bar">
+          <input id="video-prompt" type="text" placeholder="e.g., Slow cinematic drone shot over neon Tokyo in rain, 4K..." />
+          <select id="video-ratio" aria-label="Aspect Ratio">
+            <option value="16:9">16:9 Wide</option>
+            <option value="9:16">9:16 Vertical</option>
+            <option value="1:1">1:1 Square</option>
+          </select>
+          <button id="video-run-btn" class="btn btn-primary" type="button" data-sound="true">Generate Video</button>
+        </div>
+        <div id="video-output" class="demo-stage">
+          <p class="muted">Enter a prompt above to queue a video render preview.</p>
+        </div>
+      </div>
+
+      <div id="panel-web" class="ws-panel hidden">
+        <div class="ws-panel-top">
+          <h2>Live Web Scanner</h2>
+          <p class="muted">Ask anything requiring live internet scanning and verified answers.</p>
+        </div>
+        <div class="ws-command-bar">
+          <input id="web-prompt" type="text" placeholder="Ask about live news, tech, prices, or research..." />
+          <button id="web-run-btn" class="btn btn-primary" type="button" data-sound="true">Scan Web</button>
+        </div>
+        <div id="web-output" class="ai-response-box">
+          <span class="badge-purple">WEB SCANNER</span>
+          <p>Live internet scraping attaches in Phase 2 via your Python FastAPI server. Enter a query to preview the structured web-response flow.</p>
+        </div>
+      </div>
+
+      <div id="panel-producer" class="ws-panel hidden">
+        <div class="ws-panel-top">
+          <h2>Producer Mode</h2>
+          <p class="muted">Pick your vibe and instruments—audition the beat live and export as a video beat file.</p>
+        </div>
+
+        <div class="ws-command-bar">
+          <input id="beat-prompt" type="text" placeholder="Describe the vibe (e.g., Dark emotional late-night trap beat)..." />
+          <label class="bpm-box">BPM: <input id="beat-bpm" type="number" min="70" max="170" value="124" /></label>
+        </div>
+
+        <div class="instrument-chips" id="instrument-chips">
+          <button class="chip active" data-inst="808" type="button" data-sound="true">808 Bass</button>
+          <button class="chip active" data-inst="drums" type="button" data-sound="true">Trap Drums</button>
+          <button class="chip active" data-inst="piano" type="button" data-sound="true">Piano</button>
+          <button class="chip" data-inst="synth" type="button" data-sound="true">Electric Synth</button>
+          <button class="chip" data-inst="guitar" type="button" data-sound="true">Guitar Pluck</button>
+        </div>
+
+        <div class="producer-stage">
+          <canvas id="beat-canvas" width="760" height="220"></canvas>
+          <div class="producer-actions">
+            <button id="beat-play-btn" class="btn btn-primary" type="button" data-sound="true">Play Beat</button>
+            <button id="beat-stop-btn" class="btn btn-outline" type="button" data-sound="true">Stop</button>
+            <button id="beat-export-btn" class="btn btn-outline" type="button" data-sound="true">Record &amp; Export MP4 (8s)</button>
+          </div>
+          <p id="beat-status" class="muted">Ready. Toggle any instruments above and hit Play Beat.</p>
+        </div>
+      </div>
+
+      <div id="panel-online" class="ws-panel hidden">
+        <div class="ws-panel-top">
+          <h2>ONLINE Mode <span class="badge-purple">APP EXCLUSIVE</span></h2>
+          <p class="muted">Shared global group chats alongside Kopur AI. Explicit opt-in invites required—zero forced adds.</p>
+        </div>
+
+        <div id="online-app-gate" class="online-gate hidden">
+          <h3>Available Inside the Installed Kopur App</h3>
+          <p class="muted">ONLINE Mode is exclusive to the downloadable Kopur app. Install the app on your device (or click Preview below during testing) to join opt-in global group chats.</p>
+          <div class="hero-cta">
+            <button id="online-install-btn" class="btn btn-primary" type="button" data-sound="true">Download Kopur App</button>
+            <button id="online-preview-btn" class="btn btn-outline" type="button" data-sound="true">Preview ONLINE UI</button>
+          </div>
+        </div>
+
+        <div id="online-hub" class="online-hub">
+          <div class="invites-panel">
+            <h4>Pending Group Chat Invites (Opt-In Only)</h4>
+            <div id="invites-list" class="invites-list"></div>
+          </div>
+
+          <div class="gc-panel">
+            <div class="gc-header">
+              <strong id="active-gc-name">Select or Accept a Group Chat</strong>
+              <span class="muted">Kopur AI Active</span>
+            </div>
+            <div id="gc-messages" class="gc-messages">
+              <p class="muted">Accept an invite on the left to enter a group chat. You are never added automatically.</p>
+            </div>
+            <div class="ws-command-bar">
+              <input id="gc-input" type="text" placeholder="Message the group or tag @Kopur..." disabled />
+              <button id="gc-send-btn" class="btn btn-primary" type="button" data-sound="true" disabled>Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" data-close="auth-modal" type="button" data-sound="true" aria-label="Close">×</button>
+      <div class="wordmark modal-wordmark">Kopur</div>
+      <h3 id="auth-modal-title">Create your free Kopur account</h3>
+      <p class="muted small">Strict account isolation—nobody else can access your chats, images, or beats.</p>
+
+      <div class="auth-tabs">
+        <button id="auth-tab-signup" class="auth-tab active" type="button" data-sound="true">Sign Up</button>
+        <button id="auth-tab-login" class="auth-tab" type="button" data-sound="true">Log In</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="auth-username-group" class="field">
+          <label for="auth-username">Username</label>
+          <input id="auth-username" type="text" placeholder="e.g. alex_creates" required />
+        </div>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" placeholder="Min. 8 characters" minlength="6" required />
+        </div>
+        <button id="auth-submit-btn" class="btn btn-primary btn-full" type="submit" data-sound="true">Create Free Account &amp; Enter</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="install-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" data-close="install-modal" type="button" data-sound="true" aria-label="Close">×</button>
+      <div class="wordmark modal-wordmark">Kopur</div>
+      <h3>Install Kopur App</h3>
+      <p class="muted">Runs fullscreen on any OS with the purple liquid molecule splash screen and unlocks ONLINE Mode.</p>
+
+      <div id="install-native-box">
+        <button id="install-native-btn" class="btn btn-primary btn-full" type="button" data-sound="true">Install Now</button>
+      </div>
+
+      <div id="ios-install-guide" class="ios-guide hidden">
+        <p><strong>On iPhone / iPad (Safari):</strong></p>
+        <ol>
+          <li>Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom of Safari.</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Open <strong>Kopur</strong> from your Home Screen!</li>
+        </ol>
+      </div>
+
+      <p id="install-fallback-note" class="muted small hidden">
+        In Chrome or Edge, click the <strong>Install</strong> icon in your browser's address bar (or Menu → Install App).
+      </p>
+    </div>
+  </div>
+
+  <div id="permission-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="perm-title">Allow Access?</h3>
+      <p id="perm-desc" class="muted"></p>
+      <div class="modal-actions">
+        <button id="perm-deny-btn" class="btn btn-outline" type="button" data-sound="true">Deny</button>
+        <button id="perm-allow-btn" class="btn btn-primary" type="button" data-sound="true">Allow Access</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="legal-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" data-close="legal-modal" type="button" data-sound="true" aria-label="Close">×</button>
+      <h3 id="legal-title">Legal</h3>
+      <div id="legal-body" class="legal-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
